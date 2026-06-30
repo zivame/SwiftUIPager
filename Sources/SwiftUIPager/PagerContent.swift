@@ -114,7 +114,9 @@ extension Pager {
         var allowsMultiplePagination: Bool = false
 
         /// Minimum distance for `Pager` to start scrolling
-        var minimumDistance: CGFloat = 15
+        /// Raised from 15 to 25 so a parent vertical `ScrollView` (≈10pt pan threshold) wins
+        /// arbitration for near-vertical/angled drags before the pager claims the touch.
+        var minimumDistance: CGFloat = 25
 
         /// Priority selected to add `swipeGesture`
         var gesturePriority: GesturePriority = .default
@@ -315,7 +317,7 @@ extension Pager.PagerContent {
     /// `DragGesture` customized to work with `Pager`
     #if !os(tvOS)
     var swipeGesture: some Gesture {
-        DragGesture(minimumDistance: minimumDistance, coordinateSpace: .global)
+        DragGesture(minimumDistance: minimumDistance, coordinateSpace: .local)
             .updating($isGestureFinished) { _, state, _ in
                 state = false
             }
