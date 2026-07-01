@@ -113,8 +113,10 @@ extension Pager {
         /// Whether the `Pager` should page multiple pages at once
         var allowsMultiplePagination: Bool = false
 
-        /// Minimum distance for `Pager` to start scrolling
-        var minimumDistance: CGFloat = 15
+        /// Minimum distance for `Pager` to start scrolling.
+        /// NOTE: runtime value comes from `Pager` `.delaysTouches(true)` → `PagerContent+Buildable`
+        /// (30). Change it there; this default is overridden. Kept at 30 for consistency.
+        var minimumDistance: CGFloat = 30
 
         /// Priority selected to add `swipeGesture`
         var gesturePriority: GesturePriority = .default
@@ -315,7 +317,7 @@ extension Pager.PagerContent {
     /// `DragGesture` customized to work with `Pager`
     #if !os(tvOS)
     var swipeGesture: some Gesture {
-        DragGesture(minimumDistance: minimumDistance, coordinateSpace: .global)
+        DragGesture(minimumDistance: minimumDistance, coordinateSpace: .local)
             .updating($isGestureFinished) { _, state, _ in
                 state = false
             }

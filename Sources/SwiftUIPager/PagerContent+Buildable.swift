@@ -103,7 +103,11 @@ extension Pager.PagerContent: Buildable {
     ///
     /// - Parameter value: whether or not touches should be delayed
     func delaysTouches(_ value: Bool) -> Self {
-        mutating(keyPath: \.minimumDistance, value: value ? 15 : 0)
+        // 30 (was 15): the ONLY lever that sets the runtime minimumDistance (Pager applies
+        // .delaysTouches(true) after the property default). A larger threshold lets an enclosing
+        // vertical ScrollView claim vertical/near-vertical drags before the pager engages, fixing
+        // stuck vertical scroll when a Pager is embedded in a ScrollView.
+        mutating(keyPath: \.minimumDistance, value: value ? 30 : 0)
     }
 
     /// Sets whether the dragging is enabled or not
